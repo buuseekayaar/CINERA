@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /katalog/cinera {
+      allow get: if true;
+    }
+
+    match /kullanicilar/{uid}/kayitlar/{id} {
+      allow read, delete: if owns(uid);
+      allow create, update: if owns(uid)
+        && request.resource.data.keys().hasOnly(['yapim', 'tur'])
+        && request.resource.data.yapim is string
+        && request.resource.data.tur in ['begeni', 'favori'];
+    }
+
+    match /kullanicilar/{uid}/yorumlar/{id} {
+      allow read, delete: if owns(uid);
+      allow create, update: if owns(uid)
+        && request.resource.data.keys().hasOnly(['yapim', 'metin', 'tarih'])
+        && request.resource.data.yapim is string
+        && request.resource.data.tarih is timestamp
+        && request.resource.data.metin is string
+        && request.resource.data.metin.size() > 0
+        && request.resource.data.metin.size() <= 500;
+    }
+
+    match /kullanicilar/{uid}/aktarimlar/{id} {
+      allow get: if owns(uid);
+      allow create: if owns(uid)
+        && request.resource.data.keys().hasOnly(['tarih'])
+        && request.resource.data.tarih == request.time;
+    }
+  }
+}

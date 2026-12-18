@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1079325979224",
+    "project_id": "cienera",
+    "storage_bucket": "cienera.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1079325979224:android:d83455355ab847c613d02d",
+        "android_client_info": {
+          "package_name": "com.example.film_dizi_platformu"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1079325979224-bslklv64vbe57d5p88e20g7pqhst436s.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.film_dizi_platformu",
+            "certificate_hash": "79a21c6a8fe67ff0fa052981157c3c5dcdc8e267"
+          }
+        },
+        {
+          "client_id": "1079325979224-lbjmctavfafna1ff4kjrn2ic27htb017.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDQzUJrHl8xN5cYDDg0Tn6vk4flxeiuRgo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1079325979224-lbjmctavfafna1ff4kjrn2ic27htb017.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
